@@ -3,6 +3,7 @@ name = "multiout"
 version = "0.1.0"
 edition = "2021"
 description = "Play audio on several outputs at once, with per-device volume and delay"
+license = "MIT"
 
 [dependencies]
 eframe = "0.31"

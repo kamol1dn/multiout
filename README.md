@@ -57,3 +57,7 @@ Settings are saved in `~/.config/multiout/config.json`.
 
 Nothing else changes. `src/backend/stub.rs` sketches the intended approach
 for Windows (WASAPI loopback) and macOS (CoreAudio multi-output device).
+
+## License
+
+MIT — see `LICENSE`.
