@@ -1,0 +1,19 @@
+[package]
+name = "multiout"
+version = "0.1.0"
+edition = "2021"
+description = "Play audio on several outputs at once, with per-device volume and delay"
+
+[dependencies]
+eframe = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+ctrlc = { version = "3", features = ["termination"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+strip = true

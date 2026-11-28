@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MultiOut
+GenericName=Multi-output audio
+Comment=Play audio on several outputs at once
+Exec=multiout
+Icon=multiout
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=audio;sound;bluetooth;output;speakers;headphones;
+StartupWMClass=multiout
