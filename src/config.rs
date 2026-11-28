@@ -70,8 +70,10 @@ mod tests {
 
     #[test]
     fn round_trips_through_json() {
-        let mut config = Config::default();
-        config.enabled = true;
+        let mut config = Config {
+            enabled: true,
+            ..Config::default()
+        };
         config.devices.insert(
             DeviceId("bluez_output.AA.1".into()),
             DeviceConfig {

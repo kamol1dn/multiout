@@ -1,7 +1,10 @@
 #!/bin/sh
 # Install MultiOut for the current user (no root needed).
-#   ./install.sh              build and install
+#   ./install.sh              install (builds first when run from source)
 #   ./install.sh --uninstall  remove
+#
+# Works both from a source checkout and from an extracted release
+# package, which ships a ready-made `multiout` binary next to this script.
 set -eu
 
 cd "$(dirname "$0")"
@@ -24,9 +27,14 @@ if [ "${1:-}" = "--uninstall" ]; then
     exit 0
 fi
 
-cargo build --release
+if [ -x ./multiout ]; then
+    BINARY=./multiout
+else
+    cargo build --release
+    BINARY=target/release/multiout
+fi
 
-install -Dm755 target/release/multiout "$BIN_DIR/multiout"
+install -Dm755 "$BINARY" "$BIN_DIR/multiout"
 install -Dm644 assets/multiout.svg "$ICON_DIR/scalable/apps/multiout.svg"
 install -Dm644 assets/multiout.png "$ICON_DIR/256x256/apps/multiout.png"
 # Point the launcher at the installed binary, so it works even when
